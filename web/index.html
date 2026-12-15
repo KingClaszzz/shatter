@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHATTER</title>
+    <meta name="description" content="A glass bridge nobody knows the answer to. Onchain, encrypted with Zama FHE." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="hud">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">SHATTER</span>
+          <span class="bridge-id" id="bridge-id">Bridge</span>
+          <button class="btn small" id="fair-top">How it's fair</button>
+          <button class="btn small" id="sound" title="Sound on or off (M)">Sound on</button>
+        </div>
+        <div class="rowmap" id="rowmap" title="Rows of the current bridge, start on the left"></div>
+        <div class="wallet" id="wallet"></div>
+      </header>
+
+      <aside class="panel board" id="board">
+        <h2>Leaderboard</h2>
+        <ol id="leaders"></ol>
+      </aside>
+
+      <aside class="panel feed" id="feed-panel">
+        <h2>On the bridge</h2>
+        <ul id="feed"></ul>
+      </aside>
+
+      <section class="intro panel" id="intro">
+        <h1>Eight rows of glass. One panel in each row holds.</h1>
+        <p>
+          Nobody knows which one. Not the server, not the developer, not the chain. The pattern lives inside a
+          ciphertext, and the only way to learn a row is for someone to jump on it.
+        </p>
+        <div class="intro-actions">
+          <button class="btn primary" id="play">Play</button>
+          <button class="btn" id="fair-open">How it's fair</button>
+        </div>
+      </section>
+
+      <section class="actionbar panel hidden" id="actionbar">
+        <div class="status" id="status"></div>
+        <div class="controls" id="controls">
+          <button class="btn side" id="pick-left"><kbd>A</kbd> Left</button>
+          <button class="btn primary jump" id="jump">Jump <kbd>Space</kbd></button>
+          <button class="btn side" id="pick-right">Right <kbd>D</kbd></button>
+        </div>
+        <div class="extras" id="extras"></div>
+        <ol class="steps hidden" id="steps"></ol>
+      </section>
+
+      <div class="toast hidden" id="toast"></div>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card panel" id="modal-card"></div>
+    </div>
+
+    <div id="desktop-only">
+      <span class="logo">SHATTER</span>
+      <p>SHATTER is a desktop game. Open it on a laptop or desktop browser with MetaMask.</p>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
